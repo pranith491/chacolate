@@ -1,0 +1,32 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: bicky-chocolate-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: chocolate_shop
+    ports: ["3306:3306"]
+    volumes: ["chocolate_db:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  backend:
+    build: ./backend
+    container_name: bicky-chocolate-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/chocolate_shop?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports: ["8081:8081"]
+  frontend:
+    build: ./frontend
+    container_name: bicky-chocolate-frontend
+    depends_on: [backend]
+    ports: ["8080:80"]
+volumes:
+  chocolate_db:

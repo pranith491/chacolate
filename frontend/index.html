@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bicky_nani_021 | Premium Chocolates</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home">🍫 <span>bicky_nani_021</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  <nav id="navLinks"><a href="#home">Home</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#" id="loginNav">Login</a><a href="#" id="logoutNav">Logout</a></nav>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="hero-copy"><p class="eyebrow">HANDCRAFTED LUXURY</p><h1>Premium<br><em>Chocolates</em></h1>
+      <p>Discover rich, velvety chocolate made for unforgettable moments. Every bite is a little celebration.</p>
+      <p class="price-range">₹2,000 – ₹5,000</p><a class="gold-btn" href="#products">Explore Chocolates</a>
+    </div>
+  </section>
+  <section class="intro" id="about"><p class="eyebrow">THE ART OF INDULGENCE</p><h2>Sweetness in Every Bite</h2>
+    <p>Welcome to <strong>bicky_nani_021</strong>, your destination for premium chocolate gifts. Choose from smooth milk chocolate, crunchy pralines and rich chocolate bars. Carefully selected ingredients and elegant presentation make every box special.</p>
+  </section>
+  <section class="products-section" id="products"><div class="section-heading"><span></span><h2>Our Premium Chocolates</h2><span></span></div>
+    <div id="productGrid" class="product-grid"><p class="loading">Loading chocolates...</p></div>
+  </section>
+  <section class="account-strip"><div><h2>Ready for a sweeter moment?</h2><p>Create an account, sign in and reserve your favourite chocolates.</p></div><button class="gold-btn" id="accountCta">Create Account</button></section>
+</main>
+<footer id="contact"><div><a class="brand" href="#home">🍫 bicky_nani_021</a><p>Premium Chocolates for Every Chocolate Lover</p></div><div><b>Instagram</b><p>@bicky_nani_021</p></div><div><b>Contact</b><p>+91 98765 43210</p></div><div><b>Email</b><p>bicky.nani021@gmail.com</p></div><div><b>Address</b><p>Hyderabad, Telangana, India</p></div></footer>
+
+<div class="modal hidden" id="authModal"><div class="modal-card"><button class="close" data-close>×</button>
+  <p class="eyebrow">WELCOME TO THE SWEET SIDE</p><h2 id="authTitle">Welcome Back</h2><p id="authSubtitle">Login to book your chocolates.</p>
+  <form id="authForm"><div id="nameWrap" class="hidden"><label>Full name</label><input id="fullName" autocomplete="name" placeholder="Your full name"></div>
+    <label>Email address</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com">
+    <label>Password</label><input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters">
+    <button class="gold-btn full" id="authSubmit" type="submit">Login</button></form>
+  <p class="switch-line" id="switchLine">New here? <a href="#" id="switchAuth">Create an account</a></p><p class="notice" id="authNotice" role="status"></p>
+</div></div>
+
+<div class="modal hidden" id="bookingModal"><div class="modal-card"><button class="close" data-close>×</button><p class="eyebrow">RESERVE YOUR TREAT</p><h2>Booking Details</h2><p id="bookingProduct"></p>
+  <form id="bookingForm"><label>Quantity</label><input id="quantity" type="number" min="1" max="20" value="1" required>
+    <label>Preferred booking date</label><input id="bookingDate" type="date" required>
+    <label>Phone number</label><input id="phone" type="tel" pattern="[0-9+() -]{7,18}" required placeholder="Your contact number">
+    <button class="gold-btn full" type="submit">Confirm Booking</button></form><p class="notice" id="bookingNotice" role="status"></p>
+</div></div>
+<script src="app.js"></script>
+</body></html>
